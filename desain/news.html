@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.Title}}</title>
+  <style>
+    :root{--accent:#0f62fe;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:#f4f7fb;color:#0f172a}
+    .wrap{max-width:1100px;margin:28px auto;padding:18px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{font-size:20px;margin:0}
+    .date{color:var(--muted);font-size:13px}
+
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+    .card{background:white;border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(12,15,20,0.06)}
+
+    .hero-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .hero{display:flex;gap:12px}
+    .hero img{width:160px;height:100px;object-fit:cover;border-radius:8px}
+    .meta{font-size:13px;color:var(--muted)}
+    .title{font-weight:600;margin:6px 0}
+
+    .side-section{display:flex;flex-direction:column;gap:12px}
+    .small{display:flex;gap:10px;align-items:flex-start}
+    .small img{width:72px;height:54px;object-fit:cover;border-radius:6px}
+
+    .list{display:flex;flex-direction:column;gap:10px}
+    a{color:inherit;text-decoration:none}
+
+    footer{margin-top:20px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* simple search input */
+    input[type="text"]{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef}
+
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .hero img{width:120px;height:80px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">NP</div>
+        <div>
+          <h1>{{.Title}}</h1>
+          <div class="date">{{.Date}}</div>
+        </div>
+      </div>
+      <nav>
+        <a href="/">Home</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section>
+        <div class="card">
+          <h2 style="margin-top:0">Trending</h2>
+          <div class="hero-list">
+            {{if .Trending}}
+              {{range .Trending}}
+              <article class="hero">
+                {{if .ImageURL}}
+                  <img src="{{.ImageURL}}" alt="{{.Title}}">
+                {{else}}
+                  <img src="/assets/placeholder.jpg" alt="placeholder">
+                {{end}}
+                <div>
+                  <div class="meta">{{.Category}} • {{.PubDate}} • {{.SourceID}}</div>
+                  <a class="title" href="{{.Link}}" target="_blank" rel="noopener">{{.Title}}</a>
+                  <p style="margin:6px 0;color:var(--muted)">{{.Description}}</p>
+                </div>
+              </article>
+              {{end}}
+            {{else}}
+              <p style="color:var(--muted)">No trending articles available right now.</p>
+            {{end}}
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card">
+          <h2 style="margin-top:0">Latest</h2>
+          <div class="list">
+            {{if .Latest}}
+              {{range .Latest}}
+              <div class="small">
+                {{if .ImageURL}}
+                  <img src="{{.ImageURL}}" alt="{{.Title}}">
+                {{else}}
+                  <img src="/assets/placeholder.jpg" alt="placeholder">
+                {{end}}
+                <div>
+                  <a href="{{.Link}}" target="_blank" rel="noopener"><strong>{{.Title}}</strong></a>
+                  <div class="meta">{{.Category}} • {{.PubDate}}</div>
+                  <p style="margin:6px 0;color:var(--muted)">{{.Description}}</p>
+                </div>
+              </div>
+              {{end}}
+            {{else}}
+              <p style="color:var(--muted)">No latest articles available.</p>
+            {{end}}
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card">
+          <h2 style="margin-top:0">Technology</h2>
+          <div class="list">
+            {{if .Technology}}
+              {{range .Technology}}
+              <div class="small">
+                {{if .ImageURL}}
+                  <img src="{{.ImageURL}}" alt="{{.Title}}">
+                {{else}}
+                  <img src="/assets/placeholder.jpg" alt="placeholder">
+                {{end}}
+                <div>
+                  <a href="{{.Link}}" target="_blank" rel="noopener"><strong>{{.Title}}</strong></a>
+                  <div class="meta">{{.SourceID}} • {{.PubDate}}</div>
+                </div>
+              </div>
+              {{end}}
+            {{else}}
+              <p style="color:var(--muted)">No technology articles available.</p>
+            {{end}}
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card side-section">
+          <div>
+            <h3 style="margin:0 0 8px 0">Search</h3>
+
+            <form action="/search" method="get">
+              <input type="text" name="q" placeholder="Search news">
+            </form>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px 0">Top Sources</h3>
+            <ul style="margin:0;padding-left:18px;color:var(--muted)">
+              <li>BBC</li>
+              <li>Reuters</li>
+              <li>TechCrunch</li>
+              <li>Kompas</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 8px 0">About</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px">
+              Aggregated news using NewsData.io.<br>
+              Keep your API key in environment variables.
+            </p>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h4 style="margin:0 0 8px 0">Contact</h4>
+          <p style="margin:0;color:var(--muted)">Email: newsIo@gmail.com</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Built with Go • Data from NewsData.io
+    </footer>
+  </div>
+</body>
+</html>
